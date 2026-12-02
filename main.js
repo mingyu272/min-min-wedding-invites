@@ -73,11 +73,10 @@ form.addEventListener('input', () => {
   form.elements.fullName.setCustomValidity('');
 });
 // RSVPs are emailed to the couple through FormSubmit (a static-site form relay).
-// The first submission sends an activation email to this address; until it is
-// confirmed there, submissions are not delivered and the guest sees an error.
-const RSVP_EMAIL = 'choe.kristie4@gmail.com';
+// The address is assembled at runtime so it never appears as plain text in the page.
+const RSVP_ENDPOINT = `https://formsubmit.co/ajax/${['choe.kristie4', 'gmail.com'].join('@')}`;
 async function submitRsvp(payload) {
-  const response = await fetch(`https://formsubmit.co/ajax/${RSVP_EMAIL}`, {
+  const response = await fetch(RSVP_ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({
@@ -96,6 +95,34 @@ async function submitRsvp(payload) {
   const data = await response.json().catch(() => ({}));
   return { sent: response.ok && String(data.success) === 'true' };
 }
+const thanks = document.querySelector('#rsvp-thanks');
+const submitButton = form.querySelector('[type=submit]');
+const submitLabel = submitButton.querySelector('.button-label');
+function setSending(sending) {
+  submitButton.disabled = sending;
+  submitButton.classList.toggle('is-sending', sending);
+  submitButton.setAttribute('aria-busy', String(sending));
+  submitLabel.textContent = sending ? 'Sending…' : 'Send RSVP';
+}
+function showThanks(payload) {
+  const firstName = payload.fullName.split(/\s+/)[0];
+  document.querySelector('#thanks-title').textContent = `Thank you, ${firstName}!`;
+  document.querySelector('#thanks-text').textContent = payload.attending
+    ? `Your RSVP for ${payload.guests} ${payload.guests === 1 ? 'guest' : 'guests'} is on its way to us. We can’t wait to celebrate with you in Seoul.`
+    : 'Your reply is on its way to us. We’ll miss you, and we’re so grateful you let us know.';
+  form.hidden = true;
+  thanks.hidden = false;
+  thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  thanks.focus({ preventScroll: true });
+}
+document.querySelector('#rsvp-again').addEventListener('click', () => {
+  form.reset();
+  updateAttendance();
+  status.textContent = '';
+  thanks.hidden = true;
+  form.hidden = false;
+  form.elements.fullName.focus();
+});
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const fullName = form.elements.fullName;
@@ -112,22 +139,18 @@ form.addEventListener('submit', async event => {
     dietary: values.get('dietary').trim(),
     message: values.get('message').trim()
   };
-  const button = form.querySelector('[type=submit]');
-  button.disabled = true;
+  status.textContent = '';
+  setSending(true);
+  let sent = false;
   try {
-    const result = await submitRsvp(payload);
-    if (result.sent) {
-      form.reset();
-      updateAttendance();
-    }
-    status.textContent = result.sent
-      ? 'Thank you! Your RSVP has been received.'
-      : `Your RSVP could not be sent. Please try again, or email us at ${RSVP_EMAIL}.`;
+    sent = (await submitRsvp(payload)).sent;
   } catch {
-    status.textContent = `Your RSVP could not be sent. Please try again, or email us at ${RSVP_EMAIL}.`;
+    sent = false;
   } finally {
-    button.disabled = false;
+    setSending(false);
   }
+  if (sent) showThanks(payload);
+  else status.textContent = 'Sorry, your RSVP didn’t go through. Please check your connection and try again in a moment.';
 });
 updateAttendance();
 
