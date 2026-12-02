@@ -72,10 +72,29 @@ form.addEventListener('input', () => {
   status.textContent = '';
   form.elements.fullName.setCustomValidity('');
 });
-// Integration boundary: replace this function with an awaited backend request.
-// Do not display a delivery confirmation until the backend confirms success.
+// RSVPs are emailed to the couple through FormSubmit (a static-site form relay).
+// The first submission sends an activation email to this address; until it is
+// confirmed there, submissions are not delivered and the guest sees an error.
+const RSVP_EMAIL = 'choe.kristie4@gmail.com';
 async function submitRsvp(payload) {
-  return { sent: false, preview: true };
+  const response = await fetch(`https://formsubmit.co/ajax/${RSVP_EMAIL}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      _subject: `Wedding RSVP: ${payload.fullName} (${payload.attending ? 'attending' : 'not attending'})`,
+      _template: 'table',
+      _replyto: payload.email,
+      Name: payload.fullName,
+      Email: payload.email,
+      Attending: payload.attending ? 'Joyfully accepts' : 'Regretfully declines',
+      Guests: payload.guests,
+      Meal: payload.meal ?? '-',
+      'Dietary restrictions': payload.dietary || '-',
+      Message: payload.message || '-'
+    })
+  });
+  const data = await response.json().catch(() => ({}));
+  return { sent: response.ok && String(data.success) === 'true' };
 }
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -97,11 +116,15 @@ form.addEventListener('submit', async event => {
   button.disabled = true;
   try {
     const result = await submitRsvp(payload);
+    if (result.sent) {
+      form.reset();
+      updateAttendance();
+    }
     status.textContent = result.sent
       ? 'Thank you! Your RSVP has been received.'
-      : 'Preview complete. Your RSVP has NOT been sent or saved. Please return when our final RSVP form is available.';
+      : `Your RSVP could not be sent. Please try again, or email us at ${RSVP_EMAIL}.`;
   } catch {
-    status.textContent = 'Your RSVP could not be sent. Please try again later.';
+    status.textContent = `Your RSVP could not be sent. Please try again, or email us at ${RSVP_EMAIL}.`;
   } finally {
     button.disabled = false;
   }
@@ -185,4 +208,42 @@ updateAttendance();
   });
   render();
   start();
+})();
+
+// Fade sections in as they scroll into view.
+(() => {
+  const sections = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    sections.forEach(section => section.classList.add('is-visible'));
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  sections.forEach(section => observer.observe(section));
+})();
+
+// Countdown to 4:00 PM KST, June 12, 2027.
+(() => {
+  const fields = {
+    days: document.querySelector('[data-cd="days"]'),
+    hours: document.querySelector('[data-cd="hours"]'),
+    minutes: document.querySelector('[data-cd="minutes"]')
+  };
+  if (!fields.days) return;
+  const target = Date.parse('2027-06-12T16:00:00+09:00');
+  function tick() {
+    const left = Math.max(0, target - Date.now());
+    const minutes = Math.floor(left / 60000);
+    fields.days.textContent = Math.floor(minutes / 1440);
+    fields.hours.textContent = Math.floor(minutes / 60) % 24;
+    fields.minutes.textContent = minutes % 60;
+  }
+  tick();
+  setInterval(tick, 30000);
 })();
