@@ -4,6 +4,20 @@
 // update both: Korean in index.html, English in this file.
 // Link straight to the English version with ?lang=en.
 const ENGLISH = {
+  "tip-heading": "Tips from friends in Korea",
+  "tip-invite": "Friends who live in Korea are sharing their favorite restaurants and places to visit. We hope their tips bring extra joy to your trip, before and after the wedding. Know a great spot yourself? Add it below in English or Korean. It’s anonymous!",
+  "tip-kind": "Type",
+  "tip-kind-food": "Restaurant",
+  "tip-kind-sight": "Place to visit",
+  "tip-kind-other": "Other",
+  "tip-place-label": "Name and area",
+  "tip-text-label": "Why you recommend it, or a tip",
+  "tip-place-example": "e.g. Gwangjang Market (Jongno)",
+  "tip-text-example": "e.g. Try the mung bean pancakes!",
+  "tip-privacy": "Anyone can read your tip, so please leave out names and contact details.",
+  "tip-send": "Share a tip",
+  "tip-see-all": "See all tips",
+  "tips-add": "Share a tip",
   "tips-title": "Tips from friends in Korea · Mingyu & Kristie",
   "tips-eyebrow": "Korea travel tips",
   "tips-heading": "Tips from friends in Korea",
@@ -216,7 +230,7 @@ const MESSAGES = {
   },
   "en": {
     "tips.loading": "Loading tips…",
-    "tips.empty": "No tips yet. Please check back soon!",
+    "tips.empty": "No tips yet. Be the first to share one!",
     "tips.loadError": "The tips didn’t load. Please refresh the page in a moment.",
     "tips.thanks": "Thank you for sharing your tip!",
     "tips.sending": "Sending…",
@@ -241,7 +255,7 @@ const MESSAGES = {
 };
 
 const siteLanguage = (() => {
-  const attributes = ['alt', 'aria-label', 'content', 'data-caption'];
+  const attributes = ['alt', 'aria-label', 'content', 'placeholder', 'data-caption'];
   const targets = [];
   document.querySelectorAll('[data-i18n]').forEach(element => {
     targets.push({ element, key: element.dataset.i18n, korean: element.innerHTML });

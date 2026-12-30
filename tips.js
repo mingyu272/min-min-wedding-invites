@@ -7,8 +7,9 @@ const TIPS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwlv8M47X0SnuktXJ
   const message = siteLanguage.message;
   function keepLanguage() {
     document.querySelectorAll('[data-keep-lang]').forEach(link => {
-      const page = link.getAttribute('href').split('?')[0];
-      link.setAttribute('href', siteLanguage.current === 'en' ? `${page}?lang=en` : page);
+      const [address, hash] = link.getAttribute('href').split('#');
+      const page = address.split('?')[0] + (siteLanguage.current === 'en' ? '?lang=en' : '');
+      link.setAttribute('href', hash ? `${page}#${hash}` : page);
     });
   }
   document.addEventListener('site-language', keepLanguage);
@@ -25,6 +26,10 @@ const TIPS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwlv8M47X0SnuktXJ
       label.textContent = message(sending ? 'tips.sending' : 'tips.send');
     };
     form.addEventListener('input', () => { status.textContent = ''; });
+    document.addEventListener('site-language', () => {
+      status.textContent = '';
+      setSending(button.disabled);
+    });
     form.addEventListener('submit', async event => {
       event.preventDefault();
       status.textContent = '';
@@ -35,7 +40,7 @@ const TIPS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwlv8M47X0SnuktXJ
         const result = await response.json();
         if (!TIPS_ENDPOINT || !result.ok) throw new Error('Tip not saved');
         form.reset();
-        window.location.href = 'tips.html?thanks=1';
+        window.location.href = `tips.html?thanks=1${siteLanguage.current === 'en' ? '&lang=en' : ''}`;
       } catch {
         status.textContent = message('tips.sendError');
       } finally {

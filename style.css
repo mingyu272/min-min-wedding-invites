@@ -271,13 +271,11 @@ html[lang=ko] .muted,html[lang=ko] .notice p{font-size:14px}
 html[lang=ko] #rsvp-form label,html[lang=ko] #rsvp-form legend{font-size:14px}
 
 /* Travel tips from friends in Korea */
-html[lang=ko] .en-only,html[lang=en] .ko-only{display:none!important}
 .tips-card{background:var(--card);border-radius:22px;padding:38px 40px 36px;box-shadow:var(--shadow);max-width:760px;margin:0 auto 32px}
 .tips-card h3{font-size:28px;text-align:center}
-.tips-card>.en-only{text-align:center}
-.tips-card>div>p{color:var(--muted);text-align:center}
+.tips-card>p{color:var(--muted);text-align:center}
 #tip-form .field{margin-bottom:20px}
-html[lang=ko] #tip-form label,html[lang=ko] #tip-form legend{font-size:14px}
+#tip-form label,#tip-form legend{font-size:14px}
 .tip-trap{position:absolute;left:-9999px}
 .tip-privacy{font-size:14px;color:var(--muted)}
 .tip-actions,.tips-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}
