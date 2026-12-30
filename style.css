@@ -295,3 +295,6 @@ html[lang=ko] #rsvp-form label,html[lang=ko] #rsvp-form legend{font-size:14px}
 @media(max-width:700px){.tips-card{padding:30px 22px 28px}.tips-list li{padding:20px 22px}}
 .tip-author{font-size:14px;color:var(--sage-dark);margin:12px 0 0}
 #tip-form label>span:not(.radio-text){font-size:inherit}
+
+/* The Korean story is shorter than the English one; hide its unused paragraphs */
+.story-copy p:empty{display:none}
