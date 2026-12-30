@@ -10,9 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Gowun+Batang&family=Jost:wght@300;400;500&display=swap">
-  <link rel="stylesheet" href="style.css?v=lang-1">
-  <script src="i18n.js?v=lang-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=tips-1">
+  <script src="i18n.js?v=tips-1" defer></script>
   <script src="main.js?v=lang-1" defer></script>
+  <script src="tips.js?v=tips-1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="skip-to-content">본문으로 바로가기</a>
@@ -21,7 +22,7 @@
   <button class="lang-toggle" type="button" lang="en" hidden>English</button>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" data-i18n="menu">메뉴 <span aria-hidden="true">☰</span></button>
   <nav id="navigation" aria-label="주요 메뉴" data-i18n-aria-label="main-navigation">
-    <a href="#home" data-i18n="home">홈</a><a href="#story" data-i18n="our-story">우리 이야기</a><a href="#wedding" data-i18n="wedding">예식 안내</a><a href="#gallery" data-i18n="gallery">갤러리</a><a href="#visiting" data-i18n="visiting-korea">한국 방문</a><a href="#rsvp" data-i18n="rsvp">참석 여부</a><a href="#gifts" data-i18n="gifts">마음 전하기</a>
+    <a href="#home" data-i18n="home">홈</a><a href="#story" data-i18n="our-story">우리 이야기</a><a href="#wedding" data-i18n="wedding">예식 안내</a><a href="#gallery" data-i18n="gallery">갤러리</a><a href="#visiting" data-i18n="visiting-korea">한국방문팁</a><a href="#rsvp" data-i18n="rsvp">참석 여부</a><a href="#gifts" data-i18n="gifts">마음 전하기</a>
   </nav>
 </header>
 <div class="music-control" hidden><button id="music-toggle" type="button" aria-pressed="false" aria-label="음악 재생"><span aria-hidden="true">♫</span> <span id="music-label">음악</span></button><span id="music-status" class="music-status" role="status"></span></div>
@@ -61,7 +62,16 @@
 <button class="gallery-item" type="button" data-full="gallery-l.webp" data-caption="우리의 추억 · 12" data-i18n-data-caption="our-memories-12"><img src="gallery-l.webp" alt="나무가 우거진 거리의 민규와 민지" data-i18n-alt="mingyu-and-kristie-together-on-a-leafy-s" width="1800" height="1200" loading="lazy"><span data-i18n="12-our-memories">12 / 우리의 추억 <span aria-hidden="true">↗</span></span></button>
 <button class="gallery-item" type="button" data-full="gallery-m.webp" data-caption="우리의 추억 · 13" data-i18n-data-caption="our-memories-13"><img src="gallery-m.webp" alt="알록달록한 집들 옆에서 손을 잡은 민규와 민지" data-i18n-alt="mingyu-and-kristie-holding-hands-beside-2" width="1800" height="1200" loading="lazy"><span data-i18n="13-our-memories">13 / 우리의 추억 <span aria-hidden="true">↗</span></span></button>
 </div></section>
-<section id="visiting" class="travel reveal"><div class="section-wrap"><div class="section-heading"><p class="eyebrow" data-i18n="04-a-little-further-from-home">04 / 멀리서 오시는 분들께</p><h2 data-i18n="make-yourself-at-home-in-korea">한국에서 편안히<br>머무르세요</h2><p data-i18n="coming-from-abroad-we-re-so-glad-you-re">해외에서 오시나요? 먼 길 와 주셔서 정말 감사합니다.<br>여행 준비에 도움이 될 내용을 정리했어요.</p></div><div class="travel-grid">
+<section id="visiting" class="travel reveal"><div class="section-wrap"><div class="section-heading"><p class="eyebrow" data-i18n="04-a-little-further-from-home">04 / 한국방문팁</p><h2 data-i18n="make-yourself-at-home-in-korea">한국에서 편안히<br>머무르세요</h2><p data-i18n="coming-from-abroad-we-re-so-glad-you-re">해외에서 오시나요? 먼 길 와 주셔서 정말 감사합니다.<br>여행 준비에 도움이 될 내용을 정리했어요.</p></div><div class="tips-card">
+<div class="ko-only"><h3>서울과 한국의 추천 장소를 나눠주세요</h3><p>서울이나 한국에서 외국인에게 추천하고 싶은 음식점이나 관광지를 한글 또는 영어로 적어주세요. 해외에서 방문하는 저희 지인들에게 유용한 정보가 될 거예요. 익명이니 부담 갖지 마시고 편하게 적어주시면 감사하겠습니다.</p>
+<form id="tip-form"><fieldset><legend>종류</legend><div class="radio-options"><label><input type="radio" name="kind" value="food" checked> <span class="radio-text">음식점</span></label><label><input type="radio" name="kind" value="sight"> <span class="radio-text">관광지</span></label><label><input type="radio" name="kind" value="other"> <span class="radio-text">기타</span></label></div></fieldset>
+<div class="field"><label for="tip-place">장소 이름과 지역</label><input id="tip-place" name="place" maxlength="80" placeholder="예: 광장시장 (종로)" autocomplete="off" required></div>
+<div class="field"><label for="tip-text">추천하는 이유나 팁</label><textarea id="tip-text" name="tip" rows="4" maxlength="500" placeholder="예: 빈대떡과 마약김밥을 꼭 드셔보세요!" required></textarea></div>
+<div class="tip-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="tip-privacy">작성하신 내용은 누구나 볼 수 있으니 이름이나 연락처는 적지 말아 주세요.</p>
+<div class="tip-actions"><button class="button" type="submit"><span class="button-label">추천 남기기</span> <span class="button-icon" aria-hidden="true">↗</span></button><a class="tips-link" href="tips.html" data-keep-lang>모인 추천 보기</a></div><p id="tip-status" role="alert"></p></form></div>
+<div class="en-only" lang="en"><h3>Tips from friends in Korea</h3><p>Friends who live in Korea are sharing their favorite restaurants and places to visit. We hope their tips bring extra joy to your trip, before and after the wedding.</p><a class="button" href="tips.html?lang=en" data-keep-lang>See their tips <span aria-hidden="true">↗</span></a></div>
+</div><div class="travel-grid">
 <details><summary data-i18n="01-t-money-card"><span>01</span> 티머니 카드</summary><p data-i18n="a-rechargeable-transit-card-can-make-get">충전식 교통카드가 있으면 이동이 한결 편합니다. 구매와 충전 방법은 여행 전에 추가하겠습니다.</p></details>
 <details><summary data-i18n="02-naver-map"><span>02</span> 네이버 지도</summary><p data-i18n="consider-downloading-naver-map-for-local">한국에서 길을 찾을 때는 네이버 지도 앱을 추천합니다. 예식장 위치와 가볼 만한 곳도 이곳에 공유하겠습니다.</p></details>
 <details><summary data-i18n="03-esim-mobile-data"><span>03</span> eSIM / 모바일 데이터</summary><p data-i18n="check-your-phone-s-esim-compatibility-be">출발 전에 휴대폰이 eSIM을 지원하는지 확인해 주세요. 통신사 선택과 도착 후 연결 방법은 추후 안내하겠습니다.</p></details>

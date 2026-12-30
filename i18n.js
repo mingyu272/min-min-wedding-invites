@@ -4,6 +4,11 @@
 // update both: Korean in index.html, English in this file.
 // Link straight to the English version with ?lang=en.
 const ENGLISH = {
+  "tips-title": "Tips from friends in Korea · Mingyu & Kristie",
+  "tips-eyebrow": "Korea travel tips",
+  "tips-heading": "Tips from friends in Korea",
+  "tips-intro": "Friends who live in Korea are sharing their favorite restaurants and places to visit. We hope their tips bring extra joy to your trip, before and after the wedding.",
+  "tips-back": "Back to the invitation",
   "join-mingyu-kristie-for-their-wedding-on": "Join Mingyu & Kristie for their wedding on June 12, 2027, at FKI Tower in Seoul, South Korea.",
   "mingyu-kristie-june-12-2027": "Mingyu & Kristie · June 12, 2027",
   "skip-to-content": "Skip to content",
@@ -186,6 +191,17 @@ const ENGLISH = {
 // Messages that main.js shows while the page is in use.
 const MESSAGES = {
   "ko": {
+    "tips.loading": "추천을 불러오는 중…",
+    "tips.empty": "아직 추천이 없습니다. 첫 번째로 남겨주세요!",
+    "tips.loadError": "추천을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.",
+    "tips.thanks": "추천을 남겨주셔서 감사합니다!",
+    "tips.sending": "보내는 중…",
+    "tips.send": "추천 남기기",
+    "tips.sendError": "추천이 저장되지 않았습니다. 잠시 후 다시 시도해 주세요.",
+    "tips.food": "음식점",
+    "tips.sight": "관광지",
+    "tips.other": "기타",
+    "tips.original": "원문",
     "music.pauseWedding": "음악 끄기",
     "music.playWedding": "음악 재생",
     "music.pause": "음악 끄기",
@@ -199,6 +215,17 @@ const MESSAGES = {
     "rsvp.error": "죄송합니다. 답변이 전송되지 않았습니다. 인터넷 연결을 확인하고 잠시 후 다시 시도해 주세요."
   },
   "en": {
+    "tips.loading": "Loading tips…",
+    "tips.empty": "No tips yet. Please check back soon!",
+    "tips.loadError": "The tips didn’t load. Please refresh the page in a moment.",
+    "tips.thanks": "Thank you for sharing your tip!",
+    "tips.sending": "Sending…",
+    "tips.send": "Share a tip",
+    "tips.sendError": "Your tip wasn’t saved. Please try again in a moment.",
+    "tips.food": "Restaurant",
+    "tips.sight": "Place to visit",
+    "tips.other": "Other",
+    "tips.original": "Translated automatically. Original:",
     "music.pauseWedding": "Pause wedding music",
     "music.playWedding": "Play wedding music",
     "music.pause": "Pause music",
