@@ -204,3 +204,12 @@ dialog{border-radius:20px}
 @keyframes thanks-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 @media(max-width:700px){.rsvp-thanks{padding:44px 22px 32px;border-radius:22px}.rsvp-thanks h3{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.rsvp-thanks{animation:none}.button.is-sending .button-icon{animation:none}}
+
+/* Our Story: photos follow the text on desktop, sit under the title on phones */
+@media(min-width:701px){.story{align-items:start}.story-images{position:sticky;top:120px}}
+@media(max-width:700px){
+  .story{gap:0}
+  .story-copy{display:contents}
+  .story-images{order:1;margin:6px auto 12px}
+  .story-copy>h2~*{order:2}
+}
