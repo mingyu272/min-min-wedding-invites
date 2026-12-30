@@ -1,7 +1,7 @@
 'use strict';
 // Travel tips are saved in the couple's own Google Sheet through an Apps Script web app.
 // Paste that web app's address (it ends in /exec) between the quotes.
-const TIPS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwlv8M47X0SnuktXJs73wSIoDP8wjqeCNnQBbqHq-OfTAhDU82-LrUQhe_uiUdKc0Jayg/exec';
+const TIPS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzjlTOhP_q_YWgePup2GRzqBNkK_kPfEoSvUxQEOi-x9E3ggAXB0FBaO7kMP-Lh6iqj0A/exec';
 
 (() => {
   const message = siteLanguage.message;
