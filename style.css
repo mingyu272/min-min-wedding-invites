@@ -242,3 +242,30 @@ dialog{border-radius:20px}
   .day-of ol{grid-template-columns:1fr;gap:24px}
   .day-note{text-align:left}
 }
+
+/* Language switch */
+.lang-toggle{order:3;margin-left:26px;min-height:44px;padding:0 16px;border:1px solid var(--sage);border-radius:999px;background:transparent;color:var(--ink);font-size:13px;white-space:nowrap}
+.lang-toggle[hidden]{display:none}
+.lang-toggle:hover{background:var(--sage);color:#fff}
+.site-header nav{margin-left:auto}
+@media(max-width:900px) and (min-width:701px){.site-header{padding-left:24px;padding-right:24px}nav{gap:15px}.lang-toggle{margin-left:16px;padding:0 13px}}
+@media(max-width:700px){.lang-toggle{order:0;margin-left:auto;margin-right:8px}}
+
+/* Korean typography: whole-word wrapping, looser lines, no slanted Hangul */
+html[lang=ko] body{word-break:keep-all;overflow-wrap:break-word}
+html[lang=ko] h2{font-size:clamp(32px,4vw,50px);line-height:1.35;letter-spacing:-.5px}
+html[lang=ko] .hero h1{line-height:1.15}
+html[lang=ko] .eyebrow,html[lang=ko] .hero-date,html[lang=ko] .button,html[lang=ko] .scroll-note{font-size:13px;letter-spacing:1.5px}
+html[lang=ko] nav a{font-size:13px;letter-spacing:.3px}
+html[lang=ko] .hero-invitation,html[lang=ko] .personal-note,html[lang=ko] .soundtrack h3,html[lang=ko] .image-note{font-style:normal}
+html[lang=ko] .hero-invitation{font-size:22px}
+html[lang=ko] .personal-note,html[lang=ko] .soundtrack h3{font-size:20px}
+html[lang=ko] .image-note{font-size:15px;letter-spacing:2px}
+html[lang=ko] h1,html[lang=ko] h2,html[lang=ko] h3,html[lang=ko] h4,html[lang=ko] .hero-invitation{font-variant-numeric:lining-nums}
+html[lang=ko] .video-placeholder p,html[lang=ko] .footer-names{font-style:normal}
+html[lang=ko] .video-placeholder p{font-size:24px}
+html[lang=ko] .video-placeholder>span:last-child,html[lang=ko] .countdown span,html[lang=ko] .venue-grid figcaption,html[lang=ko] .map-placeholder p{font-size:13px;letter-spacing:.5px}
+html[lang=ko] .radio-options label,html[lang=ko] #rsvp-form label>span:not(.radio-text),html[lang=ko] #rsvp-form legend>span{font-size:14px}
+html[lang=ko] .muted,html[lang=ko] .notice p{font-size:14px}
+.radio-options label .radio-text{font-size:inherit;color:inherit;margin:0}
+html[lang=ko] #rsvp-form label,html[lang=ko] #rsvp-form legend{font-size:14px}

@@ -102,14 +102,35 @@ function setSending(sending) {
   submitButton.disabled = sending;
   submitButton.classList.toggle('is-sending', sending);
   submitButton.setAttribute('aria-busy', String(sending));
-  submitLabel.textContent = sending ? 'Sending…' : 'Send RSVP';
+  submitLabel.textContent = siteLanguage.message(sending ? 'rsvp.sending' : 'rsvp.send');
 }
+let thanksPayload = null;
+function renderThanks() {
+  if (!thanksPayload) return;
+  const { fullName, attending, guests } = thanksPayload;
+  const title = document.querySelector('#thanks-title');
+  const text = document.querySelector('#thanks-text');
+  if (siteLanguage.current === 'en') {
+    title.textContent = `Thank you, ${fullName.split(/\s+/)[0]}!`;
+    text.textContent = attending
+      ? `Your RSVP for ${guests} ${guests === 1 ? 'guest' : 'guests'} is on its way to us. We can’t wait to celebrate with you in Seoul.`
+      : 'Your reply is on its way to us. We’ll miss you, and we’re so grateful you let us know.';
+  } else {
+    title.textContent = `${fullName}님, 감사합니다!`;
+    text.textContent = attending
+      ? `${guests}명 참석으로 답변을 보냈습니다. 서울에서 뵐 날을 손꼽아 기다리겠습니다.`
+      : '답변을 보냈습니다. 함께하지 못해 아쉽지만, 알려 주셔서 진심으로 감사합니다.';
+  }
+}
+document.addEventListener('site-language', () => {
+  status.textContent = '';
+  form.elements.fullName.setCustomValidity('');
+  setSending(submitButton.disabled);
+  renderThanks();
+});
 function showThanks(payload) {
-  const firstName = payload.fullName.split(/\s+/)[0];
-  document.querySelector('#thanks-title').textContent = `Thank you, ${firstName}!`;
-  document.querySelector('#thanks-text').textContent = payload.attending
-    ? `Your RSVP for ${payload.guests} ${payload.guests === 1 ? 'guest' : 'guests'} is on its way to us. We can’t wait to celebrate with you in Seoul.`
-    : 'Your reply is on its way to us. We’ll miss you, and we’re so grateful you let us know.';
+  thanksPayload = payload;
+  renderThanks();
   form.hidden = true;
   thanks.hidden = false;
   thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -126,7 +147,7 @@ document.querySelector('#rsvp-again').addEventListener('click', () => {
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const fullName = form.elements.fullName;
-  fullName.setCustomValidity(fullName.value.trim() ? '' : 'Please enter your full name.');
+  fullName.setCustomValidity(fullName.value.trim() ? '' : siteLanguage.message('rsvp.name'));
   if (!form.reportValidity()) return;
   const values = new FormData(form);
   const attending = values.get('attending') === 'yes';
@@ -150,7 +171,7 @@ form.addEventListener('submit', async event => {
     setSending(false);
   }
   if (sent) showThanks(payload);
-  else status.textContent = 'Sorry, your RSVP didn’t go through. Please check your connection and try again in a moment.';
+  else status.textContent = siteLanguage.message('rsvp.error');
 });
 updateAttendance();
 
@@ -169,9 +190,9 @@ updateAttendance();
   function render() {
     const playing = !music.paused;
     toggle.setAttribute('aria-pressed', String(playing));
-    toggle.setAttribute('aria-label', playing ? 'Pause wedding music' : 'Play wedding music');
-    toggle.title = playing ? 'Pause music' : 'Play music';
-    label.textContent = playing ? 'Music on' : 'Music off';
+    toggle.setAttribute('aria-label', siteLanguage.message(playing ? 'music.pauseWedding' : 'music.playWedding'));
+    toggle.title = siteLanguage.message(playing ? 'music.pause' : 'music.play');
+    label.textContent = siteLanguage.message(playing ? 'music.on' : 'music.off');
   }
   async function start() {
     if (userStopped || document.hidden) return;
@@ -182,7 +203,7 @@ updateAttendance();
     } catch (error) {
       // A blocked autoplay stays quiet: the next natural interaction retries it.
       if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
-        message.textContent = 'Music is temporarily unavailable.';
+        message.textContent = siteLanguage.message('music.error');
       }
     }
     render();
@@ -208,6 +229,7 @@ updateAttendance();
     message.textContent = '';
     render();
   });
+  document.addEventListener('site-language', render);
   music.addEventListener('play', render);
   music.addEventListener('pause', () => {
     if (hasStarted) userStopped = true;
@@ -215,7 +237,7 @@ updateAttendance();
   });
   music.addEventListener('error', () => {
     render();
-    message.textContent = 'Music is temporarily unavailable.';
+    message.textContent = siteLanguage.message('music.error');
   });
   for (const type of ['click', 'pointerup', 'touchend', 'keydown']) {
     document.addEventListener(type, firstInteraction, { passive: true });
