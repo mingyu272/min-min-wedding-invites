@@ -4,8 +4,10 @@
 // update both: Korean in index.html, English in this file.
 // Link straight to the English version with ?lang=en.
 const ENGLISH = {
+  "tip-nickname": "Nickname <span>(optional)</span>",
+  "tip-nickname-example": "e.g. Tteokbokki Fairy",
   "tip-heading": "Tips from friends in Korea",
-  "tip-invite": "Friends who live in Korea are sharing their favorite restaurants and places to visit. We hope their tips bring extra joy to your trip, before and after the wedding. Know a great spot yourself? Add it below in English or Korean. It’s anonymous!",
+  "tip-invite": "Friends who live in Korea are sharing their favorite restaurants and places to visit. We hope their tips bring extra joy to your trip, before and after the wedding. Know a great spot yourself? Add it below in English or Korean. It’s anonymous, so feel free to sign it with a fun nickname!",
   "tip-kind": "Type",
   "tip-kind-food": "Restaurant",
   "tip-kind-sight": "Place to visit",
@@ -14,7 +16,7 @@ const ENGLISH = {
   "tip-text-label": "Why you recommend it, or a tip",
   "tip-place-example": "e.g. Gwangjang Market (Jongno)",
   "tip-text-example": "e.g. Try the mung bean pancakes!",
-  "tip-privacy": "Anyone can read your tip, so please leave out names and contact details.",
+  "tip-privacy": "Anyone can read your tip, so please leave out real names and contact details.",
   "tip-send": "Share a tip",
   "tip-see-all": "See all tips",
   "tips-add": "Share a tip",
@@ -216,6 +218,7 @@ const MESSAGES = {
     "tips.sight": "관광지",
     "tips.other": "기타",
     "tips.original": "원문",
+    "tips.by": "글쓴이:",
     "music.pauseWedding": "음악 끄기",
     "music.playWedding": "음악 재생",
     "music.pause": "음악 끄기",
@@ -240,6 +243,7 @@ const MESSAGES = {
     "tips.sight": "Place to visit",
     "tips.other": "Other",
     "tips.original": "Translated automatically. Original:",
+    "tips.by": "Shared by",
     "music.pauseWedding": "Pause wedding music",
     "music.playWedding": "Play wedding music",
     "music.pause": "Pause music",

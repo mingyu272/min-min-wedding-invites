@@ -75,6 +75,7 @@ const TIPS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwlv8M47X0SnuktXJ
       add(item, 'h2', 'tip-place', translated && tip.placeEn && tip.placeEn !== tip.place ? `${tip.placeEn} · ${tip.place}` : tip.place);
       add(item, 'p', 'tip-text', translated ? tip.tipEn : tip.tip);
       if (translated) add(item, 'p', 'tip-original', `${message('tips.original')} ${tip.tip}`);
+      if (tip.nickname) add(item, 'p', 'tip-author', `${message('tips.by')} ${tip.nickname}`);
       return item;
     }));
   }
