@@ -299,6 +299,7 @@ html[lang=ko] #rsvp-form label,html[lang=ko] #rsvp-form legend{font-size:14px}
 /* The Korean story is shorter than the English one; hide its unused paragraphs */
 .story-copy p:empty{display:none}
 
-/* Gifts: Venmo usernames, shown first in English */
-html[lang=en] .gift-options>div:first-child{order:3}
+/* Gifts: English shows only the two Venmo cards; the Korean bank card is Korean-only */
+html[lang=en] .gift-options>div:first-child{display:none}
+@media(min-width:701px){html[lang=en] .gift-options{grid-template-columns:1fr 1fr;max-width:720px;margin-left:auto;margin-right:auto}}
 .gift-options .venmo-link{display:inline-flex;align-items:center;min-height:44px;color:var(--sage-dark);font-size:18px;text-underline-offset:5px;overflow-wrap:anywhere}
