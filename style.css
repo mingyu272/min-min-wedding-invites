@@ -329,3 +329,12 @@ html[lang=en] .gift-options>div:first-child{display:none}
 .route-map .m-north{fill:none;stroke:#5d6459;stroke-width:1.6}
 .route-map .m-n{font-size:12px}
 @media(max-width:700px){.venue-grid .route-map{padding:22px 16px 16px}.route-map h4{padding:0 6px}}
+
+/* Travel notes: English only */
+html[lang=ko] .en-only{display:none}
+.travel-grid{align-items:start}
+.travel-grid+.tips-card{margin:44px auto 0}
+.travel-body strong{color:var(--ink);font-weight:500}
+.travel-links{display:flex;flex-direction:column;align-items:flex-start}
+.travel-links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--sage-dark);text-underline-offset:4px}
+.travel-note{grid-column:1/-1;margin:6px 0 0;font-size:14px;text-align:center;color:var(--muted)}
