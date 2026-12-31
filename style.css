@@ -303,3 +303,29 @@ html[lang=ko] #rsvp-form label,html[lang=ko] #rsvp-form legend{font-size:14px}
 html[lang=en] .gift-options>div:first-child{display:none}
 @media(min-width:701px){html[lang=en] .gift-options{grid-template-columns:1fr 1fr;max-width:720px;margin-left:auto;margin-right:auto}}
 .gift-options .venmo-link{display:inline-flex;align-items:center;min-height:44px;color:var(--sage-dark);font-size:18px;text-underline-offset:5px;overflow-wrap:anywhere}
+
+/* Sketch map from the station to the venue */
+.venue-visuals{display:contents}
+@media(min-width:701px){.venue-grid .venue-photo{grid-column:1/-1}.venue-grid .venue-photo img{flex:none;height:400px}}
+.venue-grid .route-map{display:block;margin:0;padding:26px 28px 20px;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
+.route-map h4{font-size:24px;margin:0 0 16px}
+.route-map svg{display:block;width:100%;max-width:460px;margin:0 auto;border-radius:16px;background:#f1f2ea}
+.route-map figcaption{margin-top:8px;font-size:13px;text-align:center;color:var(--muted)}
+.route-map text{font-family:inherit;font-size:12.5px;fill:#5d6459;text-anchor:middle}
+.route-map .m-park{fill:#d6e0c9}
+.route-map .m-road{fill:none;stroke:#fff;stroke-width:20}
+.route-map .m-lane{stroke-width:12}
+.route-map .m-block{fill:#e0e2d6}
+.route-map .m-venue{fill:#55634c}
+.route-map .m-route{fill:none;stroke:#b5533c;stroke-width:4;stroke-dasharray:7 5}
+.route-map .m-arrow{fill:#b5533c}
+.route-map .m-station{fill:#b5533c;stroke:#fff;stroke-width:3}
+.route-map .m-exit{fill:#fff;font-size:16px;font-weight:500}
+.route-map .m-name{fill:#fff;font-size:18px;font-weight:500}
+.route-map .m-sub{fill:#fff;font-size:13px}
+.route-map .m-street{font-size:11.5px}
+.route-map .m-left{text-anchor:start}
+.route-map .m-strong{fill:var(--ink);font-size:13px;font-weight:500}
+.route-map .m-north{fill:none;stroke:#5d6459;stroke-width:1.6}
+.route-map .m-n{font-size:12px}
+@media(max-width:700px){.venue-grid .route-map{padding:22px 16px 16px}.route-map h4{padding:0 6px}}
