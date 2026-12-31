@@ -298,3 +298,7 @@ html[lang=ko] #rsvp-form label,html[lang=ko] #rsvp-form legend{font-size:14px}
 
 /* The Korean story is shorter than the English one; hide its unused paragraphs */
 .story-copy p:empty{display:none}
+
+/* Gifts: Venmo usernames, shown first in English */
+html[lang=en] .gift-options>div:first-child{order:3}
+.gift-options .venmo-link{display:inline-flex;align-items:center;min-height:44px;color:var(--sage-dark);font-size:18px;text-underline-offset:5px;overflow-wrap:anywhere}
