@@ -74,7 +74,7 @@ form.addEventListener('input', () => {
 });
 // RSVPs are emailed to the couple through FormSubmit (a static-site form relay).
 // The address is assembled at runtime so it never appears as plain text in the page.
-const RSVP_ENDPOINT = `https://formsubmit.co/ajax/${['choe.kristie4', 'gmail.com'].join('@')}`;
+const RSVP_ENDPOINT = `https://formsubmit.co/ajax/${['benkris0612', 'gmail.com'].join('@')}`;
 async function submitRsvp(payload) {
   const response = await fetch(RSVP_ENDPOINT, {
     method: 'POST',
